@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOE CAFÉ | El Alma del Café Peruano</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rojo-intenso: #8B0000;
+            --rojo-brillante: #DC143C;
+            --cafe-oscuro: #3E2723;
+            --cafe-brillante: #D2691E;
+            --cafe-claro: #F4A460;
+            --crema: #FFF8DC;
+            --dorado: #D4AF37;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #1a0a0a 0%, #2d1810 50%, #1a0a0a 100%);
+            color: var(--crema);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animación de café cayendo */
+        .coffee-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .drop {
+            position: absolute;
+            width: 4px;
+            height: 15px;
+            background: linear-gradient(to bottom, transparent, #D2691E, #8B4513);
+            border-radius: 50%;
+            animation: fall linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Partículas de vapor */
+        .steam {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: rise 4s ease-out infinite;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0.6; }
+            100% { transform: translateY(-100px) scale(3); opacity: 0; }
+        }
+
+        /* Mini anuncios flotantes */
+        .mini-ad {
+            position: fixed;
+            background: linear-gradient(135deg, var(--rojo-intenso), var(--cafe-oscuro));
+            border: 2px solid var(--dorado);
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: var(--crema);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 15px rgba(220, 20, 60, 0.3);
+            z-index: 999;
+            animation: float 6s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .mini-ad:hover {
+            transform: scale(1.1);
+        }
+
+        .mini-ad-1 { top: 15%; left: 5%; animation-delay: 0s; }
+        .mini-ad-2 { top: 60%; right: 5%; animation-delay: 2s; }
+        .mini-ad-3 { bottom: 20%; left: 8%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Header */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: 
+                radial-gradient(ellipse at center, rgba(139, 0, 0, 0.3) 0%, transparent 70%),
+                radial-gradient(ellipse at top, rgba(45, 24, 16, 0.8) 0%, transparent 50%),
+                linear-gradient(to bottom, #0f0505, #2d1810);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D2691E' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            color: var(--crema);
+            text-shadow: 
+                0 0 20px rgba(220, 20, 60, 0.8),
+                0 0 40px rgba(139, 69, 19, 0.6),
+                3px 3px 6px rgba(0,0,0,0.8);
+            animation: glow 3s ease-in-out infinite alternate;
+            letter-spacing: 4px;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(220, 20, 60, 0.8), 0 0 40px rgba(139, 69, 19, 0.6); }
+            to { text-shadow: 0 0 30px rgba(220, 20, 60, 1), 0 0 60px rgba(210, 105, 30, 0.8), 0 0 90px rgba(139, 0, 0, 0.4); }
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--cafe-claro);
+            margin-top: 10px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--dorado);
+            margin-top: 20px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            color: var(--cafe-brillante);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--rojo-brillante);
+            margin-bottom: 50px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .section-title::after {
+            content: '❦';
+            display: block;
+            text-align: center;
+            color: var(--dorado);
+            font-size: 1.5rem;
+            margin-top: 15px;
+        }
+
+        /* Sobre Nosotros */
+        .about {
+            background: linear-gradient(to right, rgba(139, 0, 0, 0.1), rgba(62, 39, 35, 0.2), rgba(139, 0, 0, 0.1));
+            border-left: 4px solid var(--rojo-brillante);
+            border-right: 4px solid var(--cafe-brillante);
+            padding: 60px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(220, 20, 60, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .highlight {
+            color: var(--cafe-claro);
+            font-weight: 600;
+        }
+
+        /* Galería */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--dorado);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.4s, box-shadow 0.4s;
+            background: linear-gradient(135deg, var(--cafe-oscuro), var(--rojo-intenso));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--crema);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(220, 20, 60, 0.3);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(139, 0, 0, 0.6), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Menú */
+        .menu-section {
+            background: rgba(62, 39, 35, 0.3);
+            border-radius: 20px;
+            padding: 60px;
+            border: 2px solid rgba(220, 20, 60, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.4), rgba(62, 39, 35, 0.6));
+            border: 2px solid var(--cafe-brillante);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '☕';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--rojo-brillante);
+            box-shadow: 0 10px 25px rgba(220, 20, 60, 0.2);
+        }
+
+        .menu-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--cafe-claro);
+            margin-bottom: 10px;
+        }
+
+        .menu-item .price {
+            font-size: 1.3rem;
+            color: var(--dorado);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Opiniones */
+        .reviews-container {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--rojo-brillante) var(--cafe-oscuro);
+        }
+
+        .review-card {
+            min-width: 350px;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(62, 39, 35, 0.4));
+            border: 2px solid var(--cafe-brillante);
+            border-radius: 20px;
+            padding: 35px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .review-card:hover {
+            transform: scale(1.05);
+            border-color: var(--rojo-brillante);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--rojo-brillante);
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stars {
+            color: var(--dorado);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .reviewer {
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--cafe-claro);
+            border-top: 1px solid rgba(210, 105, 30, 0.3);
+            padding-top: 15px;
+        }
+
+        /* Ubicación */
+        .location-section {
+            background: linear-gradient(to bottom, rgba(139, 0, 0, 0.1), rgba(62, 39, 35, 0.2));
+            border-radius: 20px;
+            padding: 60px;
+            border: 3px solid var(--dorado);
+            text-align: center;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--cafe-brillante);
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .address-box {
+            background: rgba(139, 0, 0, 0.2);
+            border: 2px solid var(--rojo-brillante);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        .address-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--cafe-claro);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .address-box p {
+            font-size: 1.2rem;
+            color: var(--crema);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to top, #0f0505, #1a0a0a);
+            border-top: 3px solid var(--rojo-brillante);
+            padding: 60px 20px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--crema);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(220, 20, 60, 0.5);
+        }
+
+        .footer-info {
+            font-size: 1.1rem;
+            color: var(--cafe-claro);
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .social-links a {
+            color: var(--dorado);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid var(--dorado);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .social-links a:hover {
+            background: var(--rojo-brillante);
+            border-color: var(--rojo-brillante);
+            color: var(--crema);
+            transform: rotate(360deg);
+        }
+
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(210, 105, 30, 0.2);
+            color: var(--cafe-brillante);
+            font-size: 0.9rem;
+        }
+
+        /* Botón flotante de reserva */
+        .cta-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--rojo-brillante), var(--cafe-oscuro));
+            color: var(--crema);
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            border: 2px solid var(--dorado);
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(220, 20, 60, 0.4);
+            z-index: 998;
+            transition: all 0.3s;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(220, 20, 60, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0); }
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, var(--rojo-intenso), var(--cafe-brillante));
+        }
+
+        /* Efectos de luz */
+        .light-beam {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(210, 105, 30, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: drift 15s ease-in-out infinite;
+        }
+
+        .light-beam-1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .light-beam-2 { top: 60%; right: 15%; animation-delay: 5s; }
+        .light-beam-3 { bottom: 20%; left: 30%; animation-delay: 10s; }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.2); }
+            66% { transform: translate(-20px, 20px) scale(0.8); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo { font-size: 3.5rem; }
+            .subtitle { font-size: 1.2rem; letter-spacing: 4px; }
+            .about-content { grid-template-columns: 1fr; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .mini-ad { display: none; }
+            section { padding: 40px 15px; }
+            .about, .menu-section, .location-section { padding: 30px; }
+        }
+
+        /* Decoraciones adicionales */
+        .ornament {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--dorado);
+            margin: 20px 0;
+            opacity: 0.6;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--cafe-brillante), var(--rojo-brillante), var(--cafe-brillante), transparent);
+            margin: 40px auto;
+            width: 60%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Gotas de café cayendo -->
+    <div class="coffee-rain" id="coffeeRain"></div>
+
+    <!-- Luces brillantes decorativas -->
+    <div class="light-beam light-beam-1"></div>
+    <div class="light-beam light-beam-2"></div>
+    <div class="light-beam light-beam-3"></div>
+
+    <!-- Mini anuncios flotantes -->
+    <div class="mini-ad mini-ad-1">
+        ☕ ¡Nuevo Café de Altura!<br>
+        <small>Descubre nuestro café Junín</small>
+    </div>
+    <div class="mini-ad mini-ad-2">
+        🥐 Desayunos Especiales<br>
+        <small>De lunes a viernes 8am</small>
+    </div>
+    <div class="mini-ad mini-ad-3">
+        🎉 Happy Hour Café<br>
+        <small>3pm - 6pm todos los días</small>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="logo-container">
+            <h1 class="logo">ZOE CAFÉ</h1>
+            <p class="subtitle">San Miguel • Lima • Perú</p>
+            <p class="tagline">"Donde cada taza cuenta una historia de pasión y tradición"</p>
+        </div>
+        <div class="scroll-indicator">❦</div>
+    </header>
+
+    <!-- Sobre Nosotros -->
+    <section>
+        <h2 class="section-title">Nuestra Esencia</h2>
+        <div class="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <p>En el corazón de <span class="highlight">San Miguel</span>, donde las calles respiran historia y los aromas despiertan recuerdos, nace <strong>ZOE CAFÉ</strong> como un santuario para los amantes del café verdaderamente peruano.</p>
+                    
+                    <p>Nuestro nombre, <span class="highlight">ZOE</span>, que significa "vida" en griego, representa nuestra filosofía: el café no es solo una bebida, es <strong>vida, energía y conexión</strong>. Seleccionamos los mejores granos de las regiones cafetaleras del Perú —desde las alturas de <span class="highlight">Cajamarca</span> hasta las tierras fértiles de <span class="highlight">Chanchamayo</span>— para ofrecerte una experiencia que honra nuestra tierra.</p>
+                    
+                    <p>Cada mañana, desde las <span class="highlight">7:00 a.m.</span>, abrimos nuestras puertas para recibirte con el aroma irresistible de café recién molido y una selección de <strong>pasteles artesanales, sandwiches gourmet y desayunos tradicionales peruanos</strong> que harán de tu visita un momento inolvidable.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 8rem; opacity: 0.2; color: var(--cafe-brillante);">☕</div>
+                    <div class="ornament">❦ ❦ ❦</div>
+                    <p style="font-style: italic; color: var(--cafe-claro); margin-top: 20px; font-size: 1.1rem;">
+                        "El café es un bálsamo para el corazón y el espíritu"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Galería -->
+    <section>
+        <h2 class="section-title">Ambiente Clásico & Sofisticado</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🏛️</div>
+                    Decoración Clásica<br>
+                    <small style="display: block; margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Maderas nobles y detalles vintage</small>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 15px;">☕</div>
+                    Barra de Café Artesanal<br>
+                    <small style="display: block; margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Preparado por baristas expertos</small>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🥐</div>
+                    Pastelería Fresca<br>
+                    <small style="display: block; margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Horneada todos los días</small>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🌿</div>
+                    Terraza Acogedora<br>
+                    <small style="display: block; margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Perfecta para tardes de lectura</small>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🎵</div>
+                    Música Clásica en Vivo<br>
+                    <small style="display: block; margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Viernes y sábados por la noche</small>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 15px;">📚</div>
+                    Rincón de Lectura<br>
+                    <small style="display: block; margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">Biblioteca curada para cafeteros</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Menú -->
+    <section>
+        <h2 class="section-title">Carta de Delicias</h2>
+        <div class="menu-section">
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h3>Café Expreso Zoe</h3>
+                    <p>Nuestro blend signature con notas de chocolate y cítricos</p>
+                    <div class="price">S/ 8.00</div>
+                </div>
+                <div class="menu-item">
+                    <h3>Cappuccino Clásico</h3>
+                    <p>Espresso perfecto con leche cremosa y arte latte</p>
+                    <div class="price">S/ 12.00</div>
+                </div>
+                <div class="menu-item">
+                    <h3>Café Pasado Peruano</h3>
+                    <p>Preparado en cafetera tradicional, servido en jarra de barro</p>
+                    <div class="price">S/ 10.00</div>
+                </div>
+                <div class="menu-item">
+                    <h3>Affogato de Lucuma</h3>
+                    <p>Helado de lúcuma bañado en espresso caliente</p>
+                    <div class="price">S/ 15.00</div>
+                </div>
+                <div class="menu-item">
+                    <h3>Tostón de Chanchamayo</h3>
+                    <p>Sándwich de jamón del país con queso fresco y palta</p>
+                    <div class="price">S/ 18.00</div>
+                </div>
+                <div class="menu-item">
+                    <h3>Tarta de Chocolate Amargo</h3>
+                    <p>Con café de origen Amazonas y crema de cacao nacional</p>
+                    <div class="price">S/ 14.00</div>
+                </div>
+                <div class="menu-item">
+                    <h3>Desayuno Criollo Completo</h3>
+                    <p>Café + tamal o pan con chicharrón + jugo natural</p>
+                    <div class="price">S/ 25.00</div>
+                </div>
+                <div class="menu-item">
+                    <h3>Café Cold Brew</h3>
+                    <p>Extracción en frío por 12 horas, suave y refrescante</p>
+                    <div class="price">S/ 13.00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Opiniones -->
+    <section>
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"El mejor café de San Miguel, sin duda. El ambiente clásico y elegante te transporta a otra época. El café de altura es simplemente espectacular y la atención es de primera."</p>
+                <div class="reviewer">— María Elena R., vecina del distrito</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Vengo todos los domingos con mi familia. Los desayunos criollos son auténticos y el café pasado en jarra de barro me recuerda a mi abuela. Un tesoro en Américo Vespucio."</p>
+                <div class="reviewer">— Carlos Mendoza, cliente frecuente</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Perfecto para trabajar o leer. La terraza es un oasis de paz y el wifi es rápido. Pero lo mejor es definitivamente el affogato de lúcuma, ¡una delicia única en Lima!"</p>
+                <div class="reviewer">— Luciana F., estudiante de PUCP</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"La decoración es impecable, muy clásica y con ese toque rojo y café que le da personalidad. Los viernes con música en vivo son imperdibles. Altamente recomendado."</p>
+                <div class="reviewer">— Roberto S., crítico gastronómico local</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Ubicación -->
+    <section>
+        <h2 class="section-title">Encuéntranos</h2>
+        <div class="location-section">
+            <p style="font-size: 1.3rem; margin-bottom: 30px; font-style: italic;">
+                "Estamos en el corazón de San Miguel, esperando con una taza caliente"
+            </p>
+            
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.5!2d-77.0827!3d-12.0778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c9a5b2a2b2b1%3A0x5a5a5a5a5a5a5a5a!2sJr.%20Am%C3%A9rico%20Vespucio%20272%2C%20San%20Miguel%2015087!5e0!3m2!1ses!2spe!4v1234567890" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0; filter: sepia(0.3) contrast(1.1);" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <div class="address-box">
+                <h3>📍 Dirección</h3>
+                <p>Jr. Américo Vespucio 272<br>
+                San Miguel, Lima 15087<br>
+                Perú</p>
+                <br>
+                <h3>🕐 Horario de Atención</h3>
+                <p>Lunes a Viernes: 7:00 a.m. - 10:00 p.m.<br>
+                Sábados y Domingos: 8:00 a.m. - 11:00 p.m.<br>
+                Feriados: 8:00 a.m. - 9:00 p.m.</p>
+                <br>
+                <h3>📞 Contacto</h3>
+                <p>Teléfono: (01) 265-XXXX<br>
+                WhatsApp: +51 9XX XXX XXX<br>
+                Email: hola@zoecafe.pe</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">ZOE CAFÉ</div>
+        <div class="footer-info">
+            <p>Jr. Américo Vespucio 272, San Miguel 15087, Lima - Perú</p>
+            <p style="margin-top: 10px; font-style: italic;">"Porque la vida es demasiado corta para tomar café malo"</p>
+        </div>
+        
+        <div class="social-links">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="WhatsApp">📱</a>
+            <a href="#" title="Rappi">🛵</a>
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 ZOE CAFÉ. Todos los derechos reservados. | Hecho con ❤ en Perú</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">
+                Café 100% peruano • Comercio justo • Sostenibilidad ambiental
+            </p>
+        </div>
+    </footer>
+
+    <!-- Botón CTA -->
+    <a href="tel:+5112650000" class="cta-button">
+        📞 Reserva tu mesa
+    </a>
+
+    <script>
+        // Generar gotas de café
+        function createCoffeeDrops() {
+            const container = document.getElementById('coffeeRain');
+            const dropCount = 30;
+            
+            for (let i = 0; i < dropCount; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                drop.style.animationDelay = Math.random() * 5 + 's';
+                drop.style.opacity = Math.random() * 0.5 + 0.2;
+                container.appendChild(drop);
+            }
+        }
+
+        // Generar vapor decorativo
+        function createSteam() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                for (let i = 0; i < 3; i++) {
+                    const steam = document.createElement('div');
+                    steam.className = 'steam';
+                    steam.style.left = Math.random() * 100 + '%';
+                    steam.style.top = Math.random() * 100 + '%';
+                    steam.style.animationDelay = Math.random() * 4 + 's';
+                    section.appendChild(steam);
+                }
+            });
+        }
+
+        // Efecto parallax suave
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+
+        // Animación de entrada para elementos
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animaciones
+        document.addEventListener('DOMContentLoaded', () => {
+            createCoffeeDrops();
+            createSteam();
+            
+            const animatedElements = document.querySelectorAll('.menu-item, .review-card, .gallery-item');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+
+        // Efecto de brillo al mover el mouse
+        document.addEventListener('mousemove', (e) => {
+            const lights = document.querySelectorAll('.light-beam');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            lights.forEach((light, index) => {
+                const speed = (index + 1) * 20;
+                light.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
